@@ -1,0 +1,61 @@
+[package]
+name = "kimi-auth"
+version = "0.1.0"
+edition = "2024"
+authors = ["Ivan Zatevakhin <zatevaxin.ivan@gmail.com>"]
+license = "MIT"
+description = "Kimi/Moonshot OAuth Device Authorization with sync and async Rust APIs"
+repository = "https://github.com/querymt/kimi-auth"
+keywords = ["kimi", "moonshot", "oauth", "authentication", "device-flow"]
+categories = ["authentication", "api-bindings"]
+readme = "README.md"
+
+[features]
+default = ["blocking", "browser", "rustls-tls"]
+blocking = ["dep:reqwest", "reqwest/blocking"]
+async = ["dep:reqwest"]
+browser = ["webbrowser"]
+rustls-tls = ["dep:reqwest", "reqwest/rustls-tls"]
+native-tls = ["dep:reqwest", "reqwest/native-tls"]
+full = ["blocking", "async", "browser", "rustls-tls"]
+
+[dependencies]
+reqwest = { version = "0.12", default-features = false, features = ["json"], optional = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+url = "2"
+uuid = { version = "1", features = ["v4"] }
+futures-timer = "3"
+webbrowser = { version = "1.0", optional = true }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+hostname = "0.4"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["full"] }
+anyhow = "1"
+
+[[example]]
+name = "01_basic_manual_sync"
+required-features = ["blocking"]
+
+[[example]]
+name = "02_with_browser_sync"
+required-features = ["blocking", "browser"]
+
+[[example]]
+name = "03_basic_manual_async"
+required-features = ["async"]
+
+[[example]]
+name = "04_refresh_token_sync"
+required-features = ["blocking"]
+
+[[example]]
+name = "05_custom_config_sync"
+required-features = ["blocking"]
+
+[[example]]
+name = "06_poll_custom_timeout_async"
+required-features = ["async"]
